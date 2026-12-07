@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korrektur-App – Erwartungshorizonte und Noten, lokal und verschlüsselt</title>
+<meta name="description" content="Desktop-App für Lehrkräfte: Erwartungshorizont anlegen, Punkte erfassen, Noten berechnen, Rückgabeblätter drucken. Alle Daten bleiben verschlüsselt auf deinem Rechner.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --ink:#1c2433; --muted:#5b6475; --line:#e3e6ec; --accent:#2d6cdf; --soft:#eef3fd; --warn:#fff4e0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:#fafbfc; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 22px; }
+  header { padding:28px 0 8px; display:flex; align-items:center; gap:12px; }
+  header img { width:40px; height:40px; }
+  header strong { font-size:20px; }
+  h1 { font-size:38px; line-height:1.15; margin:34px 0 14px; letter-spacing:-.01em; }
+  h2 { font-size:26px; margin:56px 0 12px; }
+  .lead { font-size:20px; color:var(--muted); max-width:720px; }
+  .cta { display:flex; flex-wrap:wrap; gap:14px; margin:28px 0 8px; }
+  .btn { display:inline-flex; flex-direction:column; padding:14px 22px; border-radius:10px; text-decoration:none; font-weight:600; border:1px solid var(--line); background:#fff; color:var(--ink); min-width:230px; }
+  .btn small { font-weight:400; color:var(--muted); font-size:14px; }
+  .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .btn.primary small { color:#dce7fb; }
+  .note { color:var(--muted); font-size:15px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+  .card h3 { margin:0 0 6px; font-size:18px; }
+  .card p { margin:0; color:var(--muted); }
+  .price { display:flex; flex-wrap:wrap; gap:16px; }
+  .price .card { flex:1 1 280px; }
+  .big { font-size:34px; font-weight:700; }
+  details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:10px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  ol li { margin:6px 0; }
+  .warnbox { background:var(--warn); border-radius:10px; padding:12px 16px; font-size:15px; }
+  footer { margin:70px 0 30px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:15px; display:flex; gap:18px; flex-wrap:wrap; }
+  footer a { color:var(--muted); }
+  img.shot { width:100%; border:1px solid var(--line); border-radius:12px; margin-top:26px; box-shadow:0 8px 30px rgba(20,30,60,.08); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="icon.png" alt=""><strong>Korrektur-App</strong></header>
+
+  <h1>Weniger Zeit mit Punkten und Noten.<br>Mehr Zeit für den Unterricht.</h1>
+  <p class="lead">Erwartungshorizont anlegen, Punkte je Teilaufgabe eintragen, Noten automatisch berechnen und Rückgabeblätter für jedes Kind drucken. Alle Daten bleiben verschlüsselt auf deinem Rechner, ohne Konto und ohne Cloud.</p>
+
+  <div class="cta">
+    <a class="btn primary" id="dl-win" href="#">Für Windows herunterladen<small>Windows 10 und 11</small></a>
+    <a class="btn primary" id="dl-mac" href="#">Für Mac herunterladen<small>macOS 12 oder neuer, Intel und Apple-Chip</small></a>
+  </div>
+  <p class="note">Kostenlos in der Testphase, ganz ohne Anmeldung. <a href="#oeffnen">So öffnest du die App beim ersten Start</a>.</p>
+
+  <img class="shot" src="screenshot.png" alt="Punkte erfassen in der Korrektur-App" onerror="this.remove()">
+
+  <h2>Was die App kann</h2>
+  <div class="grid">
+    <div class="card"><h3>Erwartungshorizont</h3><p>Aufgaben, Teilaufgaben, Musterlösung und Punkte anlegen. Arbeiten für Parallelklassen kopieren.</p></div>
+    <div class="card"><h3>Punkte schnell erfassen</h3><p>Tabelle wie in Excel, mit Tastatur bedienbar. Note erscheint sofort, Fehler werden rot markiert.</p></div>
+    <div class="card"><h3>Notenschlüssel</h3><p>Vorlagen für NRW (Sek I, Abitur 15 Punkte) und eigene Schlüssel für jedes Fach und Bundesland.</p></div>
+    <div class="card"><h3>Rückgabeblätter</h3><p>Eine Seite pro Kind mit Erwartungshorizont, Punkten, Notentabelle und Kommentar als PDF.</p></div>
+    <div class="card"><h3>Auswertung</h3><p>Notenspiegel, Durchschnitt und Lösungsquote je Aufgabe. Export nach Excel.</p></div>
+    <div class="card"><h3>Datenschutz</h3><p>AES-256-verschlüsselt, nur auf deinem Gerät, automatische Sperre. Mit Kurzbeschreibung für die Schulleitung.</p></div>
+  </div>
+
+  <h2>Kostenlos testen</h2>
+  <div class="card"><p>Die App ist in der Testphase kostenlos und ohne Einschränkungen. Wir freuen uns über Rückmeldungen, was gut klappt und was fehlt: <a href="mailto:malte@kohnen.org">per E-Mail</a>.</p></div>
+
+  <h2 id="oeffnen">Erster Start: so öffnest du die App</h2>
+  <p>Die App ist noch nicht bei Apple und Microsoft registriert. Deshalb zeigt dein Rechner beim ersten Öffnen eine Warnung. Das ist normal und nur einmal nötig.</p>
+  <details open><summary>Windows</summary>
+    <ol>
+      <li>Datei <b>Korrektur-App-Windows-Setup.exe</b> doppelt anklicken.</li>
+      <li>Erscheint „Der Computer wurde durch Windows geschützt“: auf <b>Weitere Informationen</b> klicken, dann auf <b>Trotzdem ausführen</b>.</li>
+      <li>Der Installation folgen. Die App liegt danach im Startmenü.</li>
+    </ol>
+  </details>
+  <details open><summary>Mac</summary>
+    <ol>
+      <li>Datei <b>Korrektur-App-Mac.dmg</b> öffnen und die App in den Ordner <b>Programme</b> ziehen.</li>
+      <li>Im Ordner Programme die Korrektur-App doppelt anklicken. Es erscheint ein Hinweis, dass Apple die App nicht prüfen konnte: auf <b>Fertig</b> bzw. <b>Abbrechen</b> klicken.</li>
+      <li><b>Systemeinstellungen</b> öffnen, dann <b>Datenschutz &amp; Sicherheit</b>. Ganz unten steht „Korrektur-App wurde blockiert“: auf <b>Dennoch öffnen</b> klicken und mit deinem Passwort bestätigen.</li>
+      <li>Ab jetzt startet die App ganz normal.</li>
+    </ol>
+  </details>
+  <div class="warnbox">Lade die App nur von dieser Seite herunter. Deine Klassendaten verlassen nie deinen Rechner. Die App braucht kein Internet.</div>
+
+  <h2>Häufige Fragen</h2>
+  <details><summary>Darf ich die App an meiner Schule nutzen?</summary><p>Für Notendaten auf privaten Geräten braucht es in NRW die Genehmigung der Schulleitung. Die App erstellt dafür unter Einstellungen eine Kurzbeschreibung der Datenverarbeitung als PDF.</p></details>
+  <details><summary>Ich habe einen neuen Rechner.</summary><p>In der App unter Einstellungen eine Sicherung speichern, auf dem neuen Rechner wiederherstellen.</p></details>
+  <details><summary>Gibt es die App für iPad oder Linux?</summary><p>Im Moment nur für Windows und Mac.</p></details>
+
+  <footer>
+    <span>© <span id="y"></span> Korrektur-App</span>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <a href="mailto:malte@kohnen.org" id="mail">Kontakt</a>
+  </footer>
+</div>
+<script>
+  // ---- Hier anpassen ----
+  const DOWNLOAD_REPO = 'maltekohnen/korrektur-app-download'; // öffentliches Repository mit den Releases
+  // -----------------------
+  const base = `https://github.com/${DOWNLOAD_REPO}/releases/latest/download/`;
+  document.getElementById('dl-win').href = base + 'Korrektur-App-Windows-Setup.exe';
+  document.getElementById('dl-mac').href = base + 'Korrektur-App-Mac.dmg';
+  document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
